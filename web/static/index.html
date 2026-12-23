@@ -1,0 +1,392 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PF Mod Suite</title>
+<style>
+:root{
+  --bg:#0f1115; --panel:#171a21; --elev:#1e222b; --elev2:#252a35;
+  --border:#2b313d; --border2:#39404e;
+  --txt:#e7eaf0; --muted:#8b93a4; --faint:#5c6373;
+  --accent:#3b82f6; --accent-h:#5a9bff; --accent-dim:#1d2c47;
+  --amber:#f5a623; --green:#34c759; --red:#ff453a; --purple:#a855f7;
+  --shadow:0 8px 30px rgba(0,0,0,.45);
+  font-size:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);
+  display:flex;flex-direction:column;height:100vh;overflow:hidden}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:5px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ── Top bar ───────────────────────────────────────── */
+#bar{display:flex;align-items:center;gap:12px;padding:10px 14px;
+  background:linear-gradient(180deg,#1b1f28,#161922);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.3px;user-select:none;white-space:nowrap;flex:none}
+.brand .siren{width:13px;height:13px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#ff6b6b,#d11);
+  box-shadow:0 0 8px #ff3b30;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 6px #ff3b30}50%{box-shadow:0 0 14px #4a9eff,0 0 6px #ff3b30}}
+.brand small{color:var(--muted);font-weight:500;font-size:11px}
+.bar-sep{width:1px;height:24px;background:var(--border)}
+.proj-chip{display:flex;flex-direction:column;gap:1px;min-width:0;max-width:42vw}
+.proj-chip .pc-img{font-size:12.5px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proj-chip .pc-dir{font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proj-chip.empty .pc-img{color:var(--faint);font-style:italic}
+.spacer{flex:1}
+/* Editors menu: the task editors live here, the bar keeps the image/project actions */
+.menu-wrap{position:relative;flex:none}
+.ed-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:80;display:flex;gap:14px;padding:12px;
+  background:var(--elev);border:1px solid var(--border2);border-radius:10px;box-shadow:var(--shadow)}
+.ed-menu.hidden{display:none}
+.ed-group{display:flex;flex-direction:column;gap:5px;min-width:130px}
+.ed-group .ed-h{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.ed-group button{text-align:left;white-space:nowrap}
+#bar{flex-wrap:wrap}
+
+button{font-family:inherit;font-size:13px;cursor:pointer;border:none;border-radius:7px;
+  padding:7px 13px;color:var(--txt);background:var(--elev);border:1px solid var(--border2);white-space:nowrap;flex:none;
+  transition:background .12s,border-color .12s,opacity .12s;display:inline-flex;align-items:center;gap:6px}
+button:hover{background:var(--elev2)}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.primary:hover{background:var(--accent-h)}
+button.danger{color:#ffb3ae;border-color:#5a2a28}
+button.danger:hover{background:#3a1f1e}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:disabled:hover{background:var(--elev)}
+
+/* ── Main split ────────────────────────────────────── */
+#main{flex:1;display:flex;min-height:0}
+#side{width:300px;min-width:170px;flex:0 0 auto;display:flex;flex-direction:column;border-right:1px solid var(--border);background:var(--panel)}
+#splitter{width:6px;flex:0 0 6px;cursor:col-resize;background:var(--border);transition:background .12s}
+#splitter:hover{background:var(--accent)}
+.navbtn{padding:4px 8px!important;font-size:13px;min-width:0}
+.navbtn:disabled{opacity:.35}
+.navsep{width:1px;align-self:stretch;background:var(--border);margin:4px 4px}
+#filterWrap{padding:9px;border-bottom:1px solid var(--border)}
+#typeChips{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.tchip{padding:3px 8px!important;font-size:11px;border-radius:12px;background:var(--elev);border:1px solid var(--border2);color:var(--muted)}
+.tchip:hover{background:var(--elev2);color:var(--txt)}
+.tchip.active{background:var(--accent-dim);border-color:#2f4a73;color:#cfe1ff}
+#filter{width:100%;padding:7px 9px;background:var(--bg);border:1px solid var(--border2);
+  border-radius:7px;color:var(--txt);font-size:13px}
+#filter:focus{outline:none;border-color:var(--accent)}
+#tree{flex:1;overflow:auto;padding:6px 4px 14px}
+.row{display:flex;align-items:center;gap:6px;padding:3px 6px;border-radius:6px;cursor:pointer;
+  white-space:nowrap;user-select:none;font-size:13px}
+.row:hover{background:var(--elev)}
+.row.sel{background:var(--accent-dim);color:#cfe1ff}
+.row .tw{width:12px;color:var(--faint);font-size:10px;flex:none;text-align:center}
+.row .dot{width:7px;height:7px;border-radius:2px;flex:none}
+.row .nm{overflow:hidden;text-overflow:ellipsis}
+.row.dir .nm{color:var(--txt);font-weight:500}
+.row.file .nm{color:var(--muted)}
+.dot.model{background:var(--accent)} .dot.tex{background:var(--green)}
+.dot.script{background:var(--amber)} .dot.audio{background:var(--purple)} .dot.other{background:var(--faint)}
+.dot.fx{background:#ff6ec7} .dot.data{background:#5ad1c4} .dot.archive{background:#ff9f40} .dot.font{background:#c08bff}
+.kids{overflow:hidden}
+.kids.collapsed{display:none}
+#treeEmpty{color:var(--faint);padding:18px 12px;font-size:13px;line-height:1.5}
+
+/* ── Preview ───────────────────────────────────────── */
+#preview{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0;background:var(--bg)}
+#doctabs{display:flex;gap:4px;padding:7px 10px 0;background:var(--panel);border-bottom:1px solid var(--border);overflow-x:auto;flex-wrap:nowrap}
+.dtab{display:inline-flex;align-items:center;gap:7px;padding:6px 9px 6px 11px;border-radius:8px 8px 0 0;cursor:pointer;
+  background:var(--elev);border:1px solid var(--border);border-bottom:none;color:var(--muted);font-size:12.5px;white-space:nowrap;max-width:220px}
+.dtab:hover{background:var(--elev2);color:var(--txt)}
+.dtab.active{background:var(--bg);color:#cfe1ff;border-color:#2f4a73}
+.dtab .dtab-nm{overflow:hidden;text-overflow:ellipsis}
+.dtab .dot{width:7px;height:7px;border-radius:2px;flex:none}
+.dtab-x{margin-left:2px;color:var(--faint);font-size:11px;padding:1px 3px;border-radius:4px}
+.dtab-x:hover{background:var(--red);color:#fff}
+.ctxmenu{position:fixed;z-index:9999;background:var(--elev2);border:1px solid var(--border2);border-radius:8px;
+  padding:4px;box-shadow:var(--shadow);min-width:150px;font-size:13px}
+.ctxi{padding:6px 12px;border-radius:5px;cursor:pointer;color:var(--txt);white-space:nowrap}
+.ctxi:hover{background:var(--accent-dim);color:#cfe1ff}
+#tabs{display:flex;gap:5px;padding:9px 12px;border-bottom:1px solid var(--border);background:var(--panel)}
+#tabs button{background:transparent;border:1px solid transparent;color:var(--muted);padding:6px 13px;border-radius:20px}
+#tabs button:hover{color:var(--txt);background:var(--elev)}
+#tabs button.active{background:var(--accent-dim);border-color:#2f4a73;color:#cfe1ff}
+#pane{flex:1;overflow:auto;padding:18px;min-height:0}
+#pane h3{margin:0 0 12px;font-size:16px;font-weight:600}
+#pane h4{margin:16px 0 8px;color:var(--muted);font-weight:600}
+.placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--faint);text-align:center;gap:10px}
+.placeholder .big{font-size:42px;opacity:.5}
+.gl-wrap{position:relative;width:100%;height:100%;min-height:420px;border-radius:10px;overflow:hidden;
+  background:radial-gradient(circle at 50% 35%,#2a2f3a,#13151b)}
+#gl{display:block;width:100%;height:100%}
+.gl-badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);padding:4px 10px;
+  border-radius:6px;font-size:12px;color:#cfe1ff;backdrop-filter:blur(4px)}
+img.tex-prev{image-rendering:pixelated;max-width:100%;border:1px solid var(--border);border-radius:8px;background:#0a0a0a}
+a.btn-link{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:7px;background:var(--elev);border:1px solid var(--border2);color:var(--accent-h);text-decoration:none;font-size:13px}
+a.btn-link:hover{background:var(--elev2)}
+pre.hex{font-family:'Cascadia Code',Consolas,monospace;font-size:12.5px;line-height:1.5;color:#9fd3a8;
+  background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;white-space:pre}
+pre.hex .ho{color:var(--faint)}
+pre.hex .ha{color:#8fb8e0}
+
+/* key-value rows (inp / tweaks / trainer) */
+.kv{display:flex;align-items:center;gap:9px;margin:4px 0}
+.kv label{width:200px;color:var(--muted);font-size:13px;flex:none}
+.kv input,.kv select{padding:6px 8px;background:var(--panel);border:1px solid var(--border2);
+  border-radius:6px;color:var(--txt);font-size:13px}
+.kv input:focus,.kv select:focus,#filter:focus{outline:none;border-color:var(--accent)}
+.field{margin:10px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+.field .row2{display:flex;gap:8px}.field input{flex:1;padding:8px;background:var(--panel);
+  border:1px solid var(--border2);border-radius:7px;color:var(--txt)}
+.readout{font-family:monospace;color:var(--muted);background:var(--panel);
+  border:1px solid var(--border);border-radius:7px;padding:8px 11px;margin:8px 0}
+table.dt{border-collapse:collapse;font-size:13px;margin-top:6px}
+table.dt th{text-align:left;color:var(--muted);font-weight:600;padding:5px 10px;border-bottom:1px solid var(--border2)}
+table.dt td{padding:2px 6px}
+table.dt td.ri{color:var(--faint);font-variant-numeric:tabular-nums;text-align:right;padding-right:10px}
+table.dt input{width:96px;padding:4px 6px;background:var(--panel);border:1px solid var(--border2);border-radius:5px;color:var(--txt);font-size:13px}
+table.dt input:focus{outline:none;border-color:var(--accent)}
+.fx-sim{border-radius:10px;overflow:hidden;border:1px solid var(--border);background:radial-gradient(circle at 50% 40%,#1a1f2a,#0c0e13);margin:8px 0}
+#fxgl{display:block;width:100%;height:280px}
+.fx-ctrl{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tb-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.tb-cell{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center}
+.tb-cell img{display:block;width:96px;height:96px;object-fit:contain;image-rendering:pixelated;background:#0a0a0a;border-radius:4px}
+.tb-cap{color:var(--muted);font-size:11px;margin-top:5px}
+.paneload{padding:46px 20px;color:var(--muted);text-align:center;font-size:13px}
+.ldbar{height:4px;background:var(--border);border-radius:3px;overflow:hidden;margin:14px auto 0;max-width:300px}
+.ldbar i{display:block;height:100%;width:38%;background:var(--accent-h,#4aa9ff);border-radius:3px;animation:ld 1.1s ease-in-out infinite}
+@keyframes ld{0%{margin-left:-38%}100%{margin-left:100%}}
+#topload{position:fixed;top:0;left:0;right:0;height:3px;z-index:99999;background:transparent;overflow:hidden;display:none;pointer-events:none}
+#topload.on{display:block}
+#topload i{display:block;height:100%;width:35%;background:linear-gradient(90deg,transparent,var(--accent-h,#4aa9ff),transparent);animation:indet .9s linear infinite}
+/* Guides hub */
+.gd-wrap{display:flex;gap:0;height:100%;min-height:0}
+.gd-side{flex:0 0 230px;display:flex;flex-direction:column;border-right:1px solid var(--border);padding-right:10px;overflow:auto}
+.gd-langs{display:flex;gap:6px;margin-bottom:10px}
+.gd-lang{padding:4px 12px!important;font-size:12px;border-radius:14px;background:var(--elev);border:1px solid var(--border2);color:var(--muted)}
+.gd-lang.active{background:var(--accent-dim);border-color:#2f4a73;color:#cfe1ff}
+.gd-list{display:flex;flex-direction:column;gap:3px}
+.gd-item{text-align:left;justify-content:flex-start;background:transparent;border:1px solid transparent;color:var(--txt);padding:8px 10px;border-radius:7px;font-size:13px}
+.gd-item:hover{background:var(--elev)}
+.gd-item.active{background:var(--accent-dim);border-color:#2f4a73;color:#cfe1ff}
+.gd-body{flex:1;min-width:0;overflow:auto;padding:4px 24px 40px}
+.md{max-width:760px;line-height:1.62;color:var(--txt);font-size:14px}
+.md h1{font-size:24px;margin:6px 0 14px} .md h2{font-size:19px;margin:26px 0 10px;border-bottom:1px solid var(--border);padding-bottom:5px} .md h3{font-size:16px;margin:20px 0 8px;color:#cfe1ff} .md h4{font-size:14px;margin:16px 0 6px;color:var(--muted)}
+.md p{margin:10px 0} .md ul,.md ol{margin:10px 0;padding-left:24px} .md li{margin:4px 0}
+.md code{background:var(--elev2);padding:1px 6px;border-radius:5px;font-family:'Cascadia Code',Consolas,monospace;font-size:12.5px;color:#9fd3a8}
+.md pre.md-pre{background:var(--bg);border:1px solid var(--border2);border-radius:8px;padding:12px 14px;overflow:auto;font-family:'Cascadia Code',Consolas,monospace;font-size:12.5px;color:#9fd3a8;line-height:1.5}
+.md a{color:var(--accent-h)} .md hr{border:none;border-top:1px solid var(--border);margin:22px 0}
+.md strong{color:#eef2f8}
+.md .md-tbl{border-collapse:collapse;margin:14px 0;width:100%;font-size:13px}
+.md .md-tbl th,.md .md-tbl td{border:1px solid var(--border2);padding:6px 10px;text-align:left;vertical-align:top}
+.md .md-tbl th{background:var(--elev);color:#cfe1ff} .md .md-tbl tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.minib{font-size:10px;padding:2px 6px;background:var(--panel-2,#1a1f29);color:var(--muted);border:1px solid var(--border);border-radius:4px;cursor:pointer;text-decoration:none;display:inline-block}
+.minib:hover{color:var(--accent-h,#7fb0ff);border-color:var(--accent-h,#4aa9ff)}
+
+/* ── Progress overlay ──────────────────────────────── */
+.overlay{position:fixed;inset:0;background:rgba(8,9,12,.74);backdrop-filter:blur(5px);
+  display:flex;align-items:center;justify-content:center;z-index:100}
+.overlay.hidden{display:none}
+.ov-card{width:min(460px,90vw);background:var(--elev);border:1px solid var(--border2);
+  border-radius:14px;box-shadow:var(--shadow);padding:24px}
+.ov-title{font-size:16px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.ov-spin{width:16px;height:16px;border:2px solid var(--border2);border-top-color:var(--accent);
+  border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ov-bar{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;border:1px solid var(--border)}
+.ov-fill{height:100%;width:0%;border-radius:6px;
+  background:linear-gradient(90deg,var(--accent),#6db3ff);transition:width .25s ease}
+.ov-fill.indet{width:35%;animation:indet 1.1s ease-in-out infinite}
+@keyframes indet{0%{margin-left:-35%}100%{margin-left:100%}}
+.ov-msg{margin-top:11px;color:var(--muted);font-size:13px;min-height:18px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-pct{float:right;color:var(--accent-h);font-variant-numeric:tabular-nums}
+.ov-err{color:#ffb3ae;font-size:13px;margin-top:11px;white-space:pre-wrap;
+  max-height:160px;overflow:auto;font-family:monospace}
+.ov-actions{margin-top:18px;text-align:right;display:none}
+.ov-actions.show{display:block}
+
+/* ── Modal ─────────────────────────────────────────── */
+.modal{position:fixed;inset:0;background:rgba(8,9,12,.6);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;z-index:90}
+.modal.hidden{display:none}
+.modal-card{width:min(480px,92vw);background:var(--elev);border:1px solid var(--border2);
+  border-radius:14px;box-shadow:var(--shadow);padding:22px}
+.modal-card h3{margin:0 0 14px}
+.modal-actions{margin-top:20px;display:flex;justify-content:flex-end;gap:9px}
+
+/* ── Toast ─────────────────────────────────────────── */
+#toasts{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:120}
+.toast{background:var(--elev);border:1px solid var(--border2);border-left:3px solid var(--accent);
+  padding:11px 15px;border-radius:9px;box-shadow:var(--shadow);font-size:13px;min-width:200px;
+  animation:slidein .25s ease}
+.toast.ok{border-left-color:var(--green)} .toast.err{border-left-color:var(--red)}
+@keyframes slidein{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+  .uitext thead th{position:sticky;top:0;background:var(--bg2);z-index:1}
+  .uitext input.untr{background:#3a2f1a}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js?v=70"}}</script>
+</head><body>
+
+<div id="topload"><i></i></div>
+<div id="bar">
+  <div class="brand"><span class="siren"></span>PF Mod Suite <small>Pursuit&nbsp;Force</small></div>
+  <div class="bar-sep"></div>
+  <button class="primary" id="btnOpen" onclick="openImg()">📂 Open image…</button>
+  <div class="proj-chip empty" id="projChip">
+    <div class="pc-img" id="pcImg">no project open</div>
+    <div class="pc-dir" id="pcDir"></div>
+  </div>
+  <div class="spacer"></div>
+  <button id="btnPatch" onclick="openModPatch()" title="Install the mod runtime and mods on your memory stick (the game image is not changed)">🩹 Mod patch</button>
+  <button id="btnExport" onclick="exportData()" disabled title="Extract every file of the image into the project folder (with progress, can be cancelled and resumed)">📤 Export data</button>
+  <button id="btnBuild" onclick="openBuild()" disabled>🛠️ Build</button>
+  <button id="btnRestore" class="danger" onclick="restoreAll()" disabled>↺ Restore all</button>
+  <button id="btnPfmod" onclick="openPfmod()" title="Edited files: copies in mission STF + export as a PFMOD 1 package">📦 Mod package</button>
+  <div class="menu-wrap">
+    <button id="btnEditors" onclick="toggleEditors(event)" title="Editors by task: vehicles, missions, texts, game settings">🧰 Editors ▾</button>
+    <div id="edMenu" class="ed-menu hidden" onclick="edMenuClick(event)">
+      <div class="ed-group"><div class="ed-h">World</div>
+        <button id="btnVeh" onclick="openDoc({kind:'vehicles'})" disabled>🚗 Vehicles</button>
+        <button id="btnWpn" onclick="openDoc({kind:'weapons'})" disabled>🔫 Weapons</button>
+        <button id="btnChar" onclick="openDoc({kind:'characters'})" disabled>🧍 Characters</button>
+        <button id="btnMis" onclick="openDoc({kind:'missions'})" disabled>🗺 Missions</button>
+      </div>
+      <div class="ed-group"><div class="ed-h">Text</div>
+        <button id="btnDlg" onclick="openDoc({kind:'dialogue'})" disabled>💬 Dialogue</button>
+        <button id="btnText" onclick="openDoc({kind:'uitext'})" disabled>🔤 UI Text</button>
+        <span id="edTextAnchor" hidden></span>
+      </div>
+      <div class="ed-group"><div class="ed-h">Game</div>
+        <button id="btnTweaks" onclick="openDoc({kind:'tweaks'})" title="Frame rate, skip intro, bundled mods and their settings (memory stick); GameData keys of the open image">⚙ Tweaks</button>
+        <span id="edGameAnchor" hidden></span>
+      </div>
+      <div class="ed-group"><div class="ed-h">Help</div>
+        <button id="btnGuides" onclick="openDoc({kind:'guides'})" title="Modding guides + game structure (no project needed)">📖 Guides</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="main">
+  <div id="side">
+    <div id="filterWrap"><input id="filter" placeholder="Filter files…" oninput="applyFilter()">
+      <div id="typeChips">
+        <button class="tchip active" data-t="" onclick="applyTypeFilter('')">All</button>
+        <button class="tchip" data-t="model" onclick="applyTypeFilter('model')" title="3D models (.psppve/.pspp3d/.chpsp/.pob/.pspchunk)">🧊 3D</button>
+        <button class="tchip" data-t="tex" onclick="applyTypeFilter('tex')" title="Textures (.pspptx/.png)">🖼 Tex</button>
+        <button class="tchip" data-t="script" onclick="applyTypeFilter('script')" title="Scripts (.inp/.txt)">📜 Inp</button>
+        <button class="tchip" data-t="audio" onclick="applyTypeFilter('audio')" title="Audio (.vag/.vib/.vdb/.at3/.eva)">🔊 Audio</button>
+        <button class="tchip" data-t="fx" onclick="applyTypeFilter('fx')" title="Particles (.pspppprt)">✨ FX</button>
+        <button class="tchip" data-t="data" onclick="applyTypeFilter('data')" title="Data (.dat/.stf/.msp)">🗂 Data</button>
+      </div></div>
+    <div id="tree"><div id="treeEmpty">Open a game image to browse its files.<br><br>Click <b>Open image…</b> to pick an ISO/CSO and an export folder.</div></div>
+  </div>
+  <div id="splitter" title="Drag to resize the file tree"></div>
+  <div id="preview">
+    <div id="doctabs" style="display:none"></div>
+    <div id="tabs">
+      <button id="navBack" class="navbtn" onclick="navHist(-1)" title="Back (previous file)" disabled>◀</button>
+      <button id="navFwd" class="navbtn" onclick="navHist(1)" title="Forward (next file)" disabled>▶</button>
+      <span class="navsep"></span>
+      <button data-tab="3d" onclick="tab('3d')">3D</button>
+      <button data-tab="tex" onclick="tab('tex')">Texture</button>
+      <button data-tab="inp" onclick="tab('inp')">Script</button>
+      <button data-tab="audio" onclick="tab('audio')">Audio</button>
+      <button data-tab="fx" onclick="tab('fx')">Particles</button>
+      <button data-tab="data" onclick="tab('data')">Data</button>
+      <button data-tab="font" onclick="tab('font')">Fonts</button>
+      <button data-tab="hex" onclick="tab('hex')">Hex</button>
+      <button data-tab="trainer" onclick="tab('trainer')">Trainer</button>
+      <span id="reachChip" class="reach" style="margin-left:auto"></span>
+    </div>
+    <div id="pane"><div class="placeholder"><div class="big">🎮</div><div>No project open.<br>Open a game image to begin.</div></div></div>
+  </div>
+</div>
+
+<!-- progress overlay -->
+<div id="overlay" class="overlay hidden">
+  <div class="ov-card">
+    <div class="ov-title"><span class="ov-spin" id="ovSpin"></span><span id="ovTitle">Working…</span><span class="ov-pct" id="ovPct"></span></div>
+    <div class="ov-bar"><div class="ov-fill" id="ovFill"></div></div>
+    <div class="ov-msg" id="ovMsg">…</div>
+    <div class="ov-err" id="ovErr" style="display:none"></div>
+    <div class="ov-actions" id="ovActions"><button onclick="hideOverlay()">Close</button></div>
+    <div class="ov-actions" id="ovCancelRow"><button id="ovCancel" onclick="cancelJob()">Cancel</button></div>
+  </div>
+</div>
+
+<!-- build modal -->
+<div id="buildModal" class="modal hidden">
+  <div class="modal-card">
+    <h3>🛠️ Build modded image</h3>
+    <div class="field"><label>Output folder</label>
+      <div class="row2"><input id="bldFolder" readonly placeholder="choose a folder…"><button onclick="pickBuildFolder()">Browse…</button></div></div>
+    <div class="field"><label>File name</label><input id="bldName" value="modded.iso"></div>
+    <div id="bldCoverage" style="margin:10px 0;font-size:12.5px"></div>
+    <div class="modal-actions"><button onclick="closeBuild()">Cancel</button><button class="primary" onclick="startBuild()">Build</button></div>
+  </div>
+</div>
+
+<!-- patch modal -->
+<div id="patchModal" class="modal hidden">
+  <div class="modal-card" style="max-width:640px">
+    <h3>🩹 Mod patch</h3>
+    <div style="border:1px solid var(--border2);border-radius:8px;padding:9px 11px;margin:10px 0">
+      <b>Install mods</b> <span style="color:var(--faint);font-size:12px">the mod runtime and the mods you tick go to your memory stick; the game image stays as it is</span>
+      <div class="field"><label>Mod runtime kit (download it from the Releases page)</label>
+        <div class="row2"><input id="patKitSel" placeholder="kit folder, its kit.json or the downloaded .zip" onchange="patKitChanged()"><button onclick="patBrowseKit('kit')">File…</button><button onclick="patBrowseKit('folder')">Folder…</button></div>
+        <div id="patKitSelNote" style="color:var(--faint);font-size:11.5px"></div></div>
+      <div class="field"><label>Where</label><select id="patPlace" onchange="patPlaceChanged()" style="width:100%;max-width:100%;text-overflow:ellipsis"></select>
+        <div id="patPlaceNote" style="color:var(--faint);font-size:11.5px"></div></div>
+      <div id="patOtherRow" style="display:none">
+        <div class="field"><label>Other folder (the folder that holds PSP/)</label>
+          <div class="row2"><select id="patKind" style="flex:none;width:auto"><option value="ppsspp">PPSSPP memstick</option><option value="psp">PSP memory stick</option></select>
+            <input id="patRoot" placeholder="choose with Browse…"><button onclick="patBrowseRoot()">Browse…</button></div></div></div>
+      <div style="margin:8px 0 2px;color:var(--muted);font-size:12.5px">Mods (tick to install; untick an installed one to remove it)</div>
+      <div id="patMods"></div>
+      <div id="patPluginNote" style="color:#ffd9a0;font-size:12px;margin:4px 0"></div>
+      <div id="patArkNote" style="display:none;color:var(--muted);font-size:12px;margin:4px 0">On a PSP with ARK this game needs high memory and two caches off: add these three lines to the active ARK settings file (on ARK-5 <code>PSP/SAVEDATA/ARK_01234/SETTINGS.TXT</code>). Without high memory the mods do not load. High memory was tested with the global line <code>always, highmem:forcemax, on</code>; the line for this game follows the same form.
+        <pre style="margin:4px 0">UCUS98640, highmem:forcemax, on
+UCUS98640, infernocache, off
+UCUS98640, mscache, off</pre></div>
+      <button class="primary" id="patInstallBtn" onclick="patInstall()" disabled>Install mods</button>
+    </div>
+    <div id="patResult" style="font-size:12.5px;margin-top:8px"></div>
+    <div class="modal-actions"><button onclick="closePatch()">Close</button></div>
+  </div>
+</div>
+
+<!-- open modal -->
+<div id="openModal" class="modal hidden">
+  <div class="modal-card">
+    <h3>📂 Open game image</h3>
+    <div class="field"><label>Game image (ISO / CSO)</label>
+      <div class="row2"><input id="openImgPath" placeholder="paste full path, or Browse…"><button onclick="browseImg()">Browse…</button></div></div>
+    <div class="field"><label>Export / project folder</label>
+      <div class="row2"><input id="openProjDir" placeholder="project folder (default: next to the image) — or an existing project folder"><button onclick="browseFolder()">Browse…</button></div></div>
+    <div id="openHint" style="color:var(--faint);font-size:12px;margin-top:8px;min-height:16px"></div>
+    <div style="color:var(--faint);font-size:11.5px;margin-top:2px">Opening reads only the file list: files are extracted when you open them, everything only with <b>Export data</b>. A project opened before? Set just the folder and click <b>Open existing folder</b>.</div>
+    <div class="modal-actions">
+      <button onclick="closeOpen()">Cancel</button>
+      <button onclick="openExisting()">Open existing folder</button>
+      <button class="primary" onclick="startOpen()">Open image</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+// Non-module guard: if the ES module fails to load (stale cache / wrong MIME),
+// openImg never gets defined. Show a loud, actionable banner instead of silence.
+window.addEventListener('load',function(){setTimeout(function(){
+  if(typeof window.openImg!=='function'){
+    var b=document.createElement('div');
+    b.style.cssText='position:fixed;top:0;left:0;right:0;background:#ff453a;color:#fff;padding:12px;z-index:9999;font:14px sans-serif;text-align:center;font-weight:600';
+    b.textContent='⚠ UI script did not load (stale browser cache). Press Ctrl+Shift+R to hard-refresh.';
+    document.body.appendChild(b);
+  }
+},1500);});
+</script>
+<script type="module" src="app.js?v=80"></script>
+<script src="pfmod.js?v=2"></script></body></html>

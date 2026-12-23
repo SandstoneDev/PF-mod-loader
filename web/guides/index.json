@@ -1,0 +1,10 @@
+[
+  {"id": "getting-started",     "order": 1, "icon": "🚀", "title": {"en": "Getting started",        "ru": "Начало работы"}},
+  {"id": "textures",            "order": 2, "icon": "🖼", "title": {"en": "Replacing textures",      "ru": "Замена текстур"}},
+  {"id": "models-and-hubs",     "order": 3, "icon": "🚗", "title": {"en": "Vehicles, weapons, characters", "ru": "Машины, оружие, персонажи"}},
+  {"id": "missions-and-levels", "order": 4, "icon": "🗺", "title": {"en": "Missions & levels",       "ru": "Миссии и уровни"}},
+  {"id": "text-and-dialogue",   "order": 5, "icon": "💬", "title": {"en": "Text & dialogue",         "ru": "Текст и диалоги"}},
+  {"id": "audio",               "order": 6, "icon": "🔊", "title": {"en": "Audio",                   "ru": "Аудио"}},
+  {"id": "building",            "order": 7, "icon": "🛠", "title": {"en": "Building & troubleshooting", "ru": "Сборка и решение проблем"}},
+  {"id": "game-structure",      "order": 8, "icon": "🧩", "title": {"en": "Game structure",          "ru": "Структура игры"}}
+]

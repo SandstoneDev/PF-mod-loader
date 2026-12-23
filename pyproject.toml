@@ -1,0 +1,28 @@
+[project]
+name = "pf-mod-suite"
+version = "0.1.0"
+description = "PSP game modding suite: file editors, mod packages and the mod runtime plugin installer"
+requires-python = ">=3.10"
+dependencies = ["pycdlib>=1.14", "Pillow>=10", "fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9", "mcp>=1.2,<2", "websocket-client"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+pftool = "pftool.cli:main"
+pfmcp = "pfmcp.server:main"
+
+[tool.setuptools.packages.find]
+# optional game packages are picked up when present and simply absent otherwise.
+include = ["pflib*", "pftool*", "web*", "pfmcp*", "pftrainer*"]
+
+[tool.setuptools.package-data]
+pflib = ["data/*", "data/kit/*", "data/mods/*/*", "data/mods/*/*/*"]
+web = ["static/*", "static/vendor/*", "guides/*.json", "guides/*/*.md"]
+
+[tool.setuptools.exclude-package-data]
+# Lookup files made on the user's machine (pflib.userdata); never shipped.
+pflib = ["data/pf_eboot_paths.txt", "vehicles_registry.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

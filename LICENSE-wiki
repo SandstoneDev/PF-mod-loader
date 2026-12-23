@@ -1,0 +1,22 @@
+Documentation licence
+
+The text in the wiki/ folder of this repository is licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+
+  Copyright (c) 2026 SandstoneDev and the wiki contributors.
+
+You may share and adapt the text for any purpose, including commercially, as
+long as you give appropriate credit, provide a link to the licence and indicate
+if changes were made.
+
+Summary: https://creativecommons.org/licenses/by/4.0/
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The licence covers our own text only. The wiki contains no game data, no
+extracted files and no output of a decompiler. Names of games, companies and
+platforms are used only to say what the tool is compatible with; they belong to
+their owners.
+
+The source code of the tool is under the MIT licence (see LICENSE). Files
+inside wiki/ that are code (for example small examples) are under the MIT
+licence as well.
