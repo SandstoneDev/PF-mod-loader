@@ -1,0 +1,844 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-15",
+  "language": "en",
+  "sources": [
+    {
+      "id": "S-ADAPTER",
+      "title": "Portable runtime framework",
+      "scope": "The boundary between the mod core and the adapter for a specific game version; the first adapter is USA.",
+      "files": []
+    },
+    {
+      "id": "S-ALLY",
+      "title": "Allied AI (faction 1)",
+      "scope": "Static analysis of driving, guarding, waiting, shooting, IsFriendly and Justice for USA allies, a census of allies in mission data, guard and follow tests in PPSSPP. Not tested on PSP.",
+      "files": []
+    },
+    {
+      "id": "S-AUTOSTART",
+      "title": "Fast start autostart.ini",
+      "scope": "PFAUTO 1 file: strict parsing, selection of mods for one launch, boot=fast|native, skipping movies and Press START, frontend transitions on the game thread. Tested on a computer and in PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-BLENDERVEH",
+      "title": "Blender add-on: vehicle export",
+      "scope": "Import of .psppve by nodes and export of the whole vehicle back to .psppve; round trip in Blender 4.5 on three vehicles. Not tested in the game.",
+      "files": [
+        {
+          "path": "tools/blender/io_scene_pspp3d/__init__.py",
+          "sha256": "cc7dad08f018a22e4cfb1402c0a7ce231005e438801724e121ad3982f44073b3",
+          "bytes": 24705,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/encode.py",
+          "sha256": "f4087a05f1ca7b0b3f298ff63dadc10bc40bb18f147e7fa26ae543c13f8f8ddb",
+          "bytes": 12936,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "tools/blender/sync_vendor.py",
+          "sha256": "38dba24745c1aa5f77ed822d04c556e5cfd7bbf5535281d95e6b693df7271a1f",
+          "bytes": 800,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-BUILD70",
+      "title": "Mod settings core limits",
+      "scope": "Up to 12 settings fields per feature, the field label limit is the same, the INT slider step as a MOD SETTINGS hint.",
+      "files": []
+    },
+    {
+      "id": "S-BUILD77",
+      "title": "Mod settings file rejection in the log",
+      "scope": "The file features/<id>.ini is accepted only as a whole; a rejection is written to the log as a line with the reason (format, header, line, feature id, schema, key, value, duplicate key, missing fields). Tested in PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-ENGINE",
+      "title": "EU engine map",
+      "scope": "Subsystem map of EU UCES00019 v1.00 from static analysis. An overview of subsystems, not a full proof of behavior.",
+      "files": []
+    },
+    {
+      "id": "S-ENGINV",
+      "title": "Knowledge inventory and static map of the USA ELF",
+      "scope": "Summary of what is known about the formats and the engine and a static map of the USA ELF (prototype names 0.04): MSP tags and record sizes, consumers of the mission INP, frame order. Where it differs from S-MISSAPI, S-MISSAPI takes priority.",
+      "files": []
+    },
+    {
+      "id": "S-ENGRES",
+      "title": "Engine analysis: resource loading",
+      "scope": "Static analysis of the USA ELF and a check in PPSSPP: common loader 0x43D5C, a Weapons.inp replacement through PFMOD 1 reaches the mission INP from the STF.",
+      "files": []
+    },
+    {
+      "id": "S-EUUSA",
+      "title": "Transfer of EU addresses to USA",
+      "scope": "Matching of EU UCES00019 and USA UCUS98640 functions by code hash, strings, call graph, vtable and order; 5854 matched functions. A map of candidates with confidence, not a proof of behavior.",
+      "files": []
+    },
+    {
+      "id": "S-FASTBARS",
+      "title": "Menu bars on fast start",
+      "scope": "The transition to the main menu from a settled title screen by writing the page request 0x21D0F8 keeps the semi-transparent menu bars. Tested in PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-FOLDER",
+      "title": "Loading a file from the mods folder",
+      "scope": "Check in PPSSPP on USA: replacement of a resource from an external folder, fallback to the game file and the buffer lifetime after loading. Without a check on PSP.",
+      "files": []
+    },
+    {
+      "id": "S-FORMATS",
+      "title": "Format archive",
+      "scope": "Research on the game file formats (mostly the European version) and a list of modules; readiness marks need to be checked against the code.",
+      "files": []
+    },
+    {
+      "id": "S-FREESHOOT47",
+      "title": "Target lock and shooting at any vehicle",
+      "scope": "Static analysis of target lock (input, target list, vehicle checks 2342C and EB73C, factions) and four code words that remove the script and faction bans. Mod code tests and PPSSPP (City02, Freeway01); not tested on PSP.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/data/mods/game-limits/mod.ini",
+          "sha256": "d95a8a3b97a4ac4d328eda9fc62f7a67e950e038142756bd7db8e6db70ac605d",
+          "bytes": 387,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-GLPSP65",
+      "title": "game-limits: pause, jump range, damage checks",
+      "scope": "Static analysis for the game-limits mod: a pause sign from the game state, zero jump range in the Default, Race and TimeTrial modes, thresholds 27B78, vehicle side F8504, spawn thresholds, damage checks E8C24 and E9054 by the native weapon range. Mod code tests; emulator partly.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/data/mods/game-limits/mod.ini",
+          "sha256": "d95a8a3b97a4ac4d328eda9fc62f7a67e950e038142756bd7db8e6db70ac605d",
+          "bytes": 387,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-GUARDBAND",
+      "title": "GE guard band and holes in geometry",
+      "scope": "PSP GE clipper rule: a triangle is discarded if a vertex is outside the 0..4096 pixel window, only the near plane is clipped; hence the need to tessellate large geometry.",
+      "files": []
+    },
+    {
+      "id": "S-HANDLING",
+      "title": "Vehicle handling through .psppve",
+      "scope": "Layout and formulas of handling parameters in .psppve (engine, gears, clutch, suspension, mass) for USA vehicles of class 4Wheel, verified by reading values in PPSSPP. The Vmax registry matches the number for AI, not the player limit.",
+      "files": [
+        {
+          "path": "pflib/handling.py",
+          "sha256": "a9555610d906e451cc9adc3d2fbdf3dd558e30ca3e4ddaab5c1153f9ceadb45b",
+          "bytes": 14340,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-IDENTITY",
+      "title": "USA and symbol transfer",
+      "scope": "Static analysis of USA UCUS98640 1.00 (the ELF SHA256 is given on the compatibility page) and transfer of names from the prototype to the file loader. Addresses from base 0.",
+      "files": []
+    },
+    {
+      "id": "S-INP",
+      "title": "INP codec and repeated keys",
+      "scope": "INP parsing and writing, Node.pairs with order and duplicates, synthetic tests.",
+      "files": [
+        {
+          "path": "pflib/script.py",
+          "sha256": "04dfe740089c6472445837a3d9eed6cd21949748f141d5eb29b16f00a579c22a",
+          "bytes": 6182,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-JUMPANY",
+      "title": "Jump onto any vehicle",
+      "scope": "Vehicle classes and landing points, five boss classes without landing points, the helicopter ban in 27B78, the script veto on seats, replacement of the limousine class, exit from a helicopter and the cause of the Snow06 crash with an extended jump zone. Static analysis, mod code tests and PPSSPP; not tested on PSP.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/data/mods/vehicle-exit/mod.ini",
+          "sha256": "afa0392295efae97ee970957e29da9b86143f75b0592d6a33fe11bcba2b30ca9",
+          "bytes": 439,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-JUSTICEDRAW",
+      "title": "Justice meter drawing",
+      "scope": "Static analysis of the meter drawing 0xC7884, sounds 0xC75E4, queue phases 0x464E8 and the event type table 0x4699C; sizes, uv, colors and phases checked against the USA ELF. Event names for the table numbers are not established.",
+      "files": []
+    },
+    {
+      "id": "S-LAZYOPEN",
+      "title": "Opening an image without full extraction",
+      "scope": "Reading only the image index, extracting files as needed, Export data with cancel and resume. File hashes matched a full extraction.",
+      "files": [
+        {
+          "path": "pflib/project.py",
+          "sha256": "f7bfca901e49c181b9e283c4b9546af76ef84f35ca9034c57fe342e6f4e3cea4",
+          "bytes": 32601,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/imgindex.py",
+          "sha256": "940b34e2661c19fabb67da1731eecc99801dda40057b6591f4dd718bf994e6df",
+          "bytes": 11292,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pftool/cli.py",
+          "sha256": "df350fc775474c3a50cc62a42cdceddc36d357a740df038e4a87f972c8256a64",
+          "bytes": 8186,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-LOADING",
+      "title": "Load priorities",
+      "scope": "Static analysis of the EU and USA resource load order: first the active STF, then PAK. One hook does not cover all resources.",
+      "files": []
+    },
+    {
+      "id": "S-LOGCFG49",
+      "title": "Mod log and the logging.ini file",
+      "scope": "Log switch PSP/MODS/UCUS98640/logging.ini (SGP_LOG 1, logging=0|1), manual editing, backup copy .bak, the log modlog/current.txt and previous runs prev1..prev4. Tested on a computer and in PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-MISSAPI",
+      "title": "USA mission script API",
+      "scope": "Static analysis of the USA ELF: mode and script classes, the factory, 41 vtable slots, a library of 248 functions, global data, Trigger_Handler and a census of tag84 in all 31 USA Mission.stf files.",
+      "files": []
+    },
+    {
+      "id": "S-MISSAPI2",
+      "title": "USA mission script API, continued",
+      "scope": "Prototypes of the script vtable slots, the tag 75 mission spline and trigger progress, promotion of pool records, hostility from data, replacement of a vtable slot. Static analysis and checks in PPSSPP only with breakpoints and memory reads (City02, Freeway01). Not tested on PSP.",
+      "files": []
+    },
+    {
+      "id": "S-MISSDATA",
+      "title": "USA mission data contents",
+      "scope": "Census of USA data (ALL.PAK and STF): where each INP lies and how many copies it has, schemas of Missions.inp, GameData.inp, Race.inp, TimeTrial.inp, Resource.inp, Cutscene.inp, contents of the Mission/Race/TimeTrial STF for 31 levels. The EU trees differ.",
+      "files": []
+    },
+    {
+      "id": "S-MISSIONS",
+      "title": "Missions and MSP",
+      "scope": "Structure of MSP and missions from the EU corpus (City01); the mismatch of the field name +0x00 of tag84 in the tool reader is confirmed by analysis.",
+      "files": [
+        {
+          "path": "pflib/msp.py",
+          "sha256": "c30fb39eb85a2a89b8cc6eee9dc676454d90d29c0974f7d9f1fbe62a8a98bd11",
+          "bytes": 13052,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/mission.py",
+          "sha256": "953aead22b6d20585478a6522e1c9f5b6415790e06dfc56321d70a1dd9d82202",
+          "bytes": 3418,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-MODDEPS",
+      "title": "requires= dependencies",
+      "scope": "Dependency list of a kind=map package: up to 4 ids, each dependency must be an installed kind=builtin package with status ready; reasons Missing dependency, Dependency not ready, Wrong dependency type.",
+      "files": []
+    },
+    {
+      "id": "S-MODLANG",
+      "title": "Mod texts in Russian",
+      "scope": "Package file lang/ru.ini (PFLANG 1): description and field labels, ui.* keys only for the language package, conversion of UTF-8 to the font code page. Tested on a computer and in PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-MODSYS",
+      "title": "Mod system design",
+      "scope": "Description based on the mod runtime sources: code layers, mod.ini keys for PFMOD 1, kind=builtin and kind=map, the feature registry, the settings files features/<id>.ini, the startup order of the mod service, rules for new code.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/pfmod.py",
+          "sha256": "1b2ddc52520a894e714b3d87f24eb848428915c114e901f09ea2ec6f0db2152a",
+          "bytes": 8419,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-PAK",
+      "title": "PAK structure and rebuild",
+      "scope": "Structure of the PAK archive from the EU corpus and the tool codec. A byte-identical PAK after rebuild is not promised.",
+      "files": [
+        {
+          "path": "pflib/pak.py",
+          "sha256": "8283e18b61d76cb50d1da5b62fd51a95055cab330390721ea64fb694a7bc8a3e",
+          "bytes": 9309,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-PARTICLES",
+      "title": "Particle system",
+      "scope": "Particle registry of 92 slots, the slot equals the effect ID; a mod's own effect is placed in a free slot. Static reading of the USA ELF and a check in PPSSPP.",
+      "files": [
+        {
+          "path": "pflib/particle.py",
+          "sha256": "6fc49b8d970d3caba83bc708ba91c975162b7b62af1b492f6c5aff4fd9270eb3",
+          "bytes": 6033,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-PFEJ",
+      "title": "Pursuit Force: Extreme Justice and game profiles",
+      "scope": "Static analysis of PFEJ (four images), function matching with PF1 USA, STF layout and text; game profiles and PFEJ commands in pf-mod-suite. The emulator and PSP were not used.",
+      "files": [
+        {
+          "path": "pflib/profile.py",
+          "sha256": "76cd59e7aeab0ea1b312847fa5ee409075bee593280c565e851fa9baa58bec9f",
+          "bytes": 16452,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pftool/pfej_cmds.py",
+          "sha256": "05f3a97bcf434b756da40f199e0974081869b959336ea4e80997d9c3f03d4de4",
+          "bytes": 13339,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "web/pfej_api.py",
+          "sha256": "cfc41a5dbb291c2d8c32fa5ea28a90ac8585314c461661ec11ada44b59a4bb84",
+          "bytes": 10877,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-PFPROV",
+      "title": "PFMOD 1 data provider",
+      "scope": "Replacement of game files at load time: four file kinds (HUD color, INP, vehicle, texture) checked by path and contents, a budget of 16 resources and 3 MiB, conflict resolved by priority. Tested on a computer and in PPSSPP.",
+      "files": [
+        {
+          "path": "pflib/pfmod.py",
+          "sha256": "1b2ddc52520a894e714b3d87f24eb848428915c114e901f09ea2ec6f0db2152a",
+          "bytes": 8419,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-PLUGIN",
+      "title": "Loading the runtime with a plugin",
+      "scope": "The mod runtime is loaded by a plugin in PPSSPP or on a PSP that runs homebrew, through the kernel module PFK.PRX; a repeated load is rejected; installation through the Mod patch window.",
+      "files": [
+        {
+          "path": "pflib/loader_install.py",
+          "sha256": "19220a201973fbd3530d6f9c2e8863a6623b9b9f7194094ef383d82dadb6c5e1",
+          "bytes": 7221,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-PROJECT",
+      "title": "pf-mod-suite project",
+      "scope": "Working and original copies of the project (working, pristine), STF and PAK parsing, mounting of containers.",
+      "files": [
+        {
+          "path": "pflib/project.py",
+          "sha256": "f7bfca901e49c181b9e283c4b9546af76ef84f35ca9034c57fe342e6f4e3cea4",
+          "bytes": 32601,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/stf.py",
+          "sha256": "a921bca927c75b64e18e32924150557be9416e0163d618b69b0b93c264a830ba",
+          "bytes": 15864,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/pak.py",
+          "sha256": "8283e18b61d76cb50d1da5b62fd51a95055cab330390721ea64fb694a7bc8a3e",
+          "bytes": 9309,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-QUICKSTART",
+      "title": "quick-start package",
+      "scope": "The quick-start feature, field skip-intro: request of page 2 from a settled title screen and the native START handler 0x15EEC8 on it. Tested in PPSSPP with strict memory.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-REACH",
+      "title": "Reachability",
+      "scope": "Rules of the static estimate of the path to a resource; this is not proof of a read in the game.",
+      "files": [
+        {
+          "path": "pflib/reachability.py",
+          "sha256": "f303ce8d4145a2e8d028b0657c590e83d680a6caa8f191747ac51280ad75a726",
+          "bytes": 9951,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-RTGUARDS",
+      "title": "Place guards as hashes",
+      "scope": "The original words and the neighbor words of replacement places are stored in the runtime as FNV-1a 32 hashes with an offset salt and are bound to game memory at install time; the PRX contains no game instructions.",
+      "files": []
+    },
+    {
+      "id": "S-RU-LOCALE",
+      "title": "Language package feature=locale",
+      "scope": "Replacement of the game string tables and fonts from one package file: in-place font edits, two copies of the string table, fallback to the original file on any error. Tested in PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-SAFE47",
+      "title": "Safe mode and reasons in MODS",
+      "scope": "Launch with mods disabled by the file safe.txt or L + R + SELECT, a short rejection reason in the package description in MODS. Tested on a computer and in PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-SCREENFX",
+      "title": "Frame order and drawing under the UI",
+      "scope": "Static analysis of the frame function 0xF5FBC, the native untextured 2D path, the GE state mask, the depth and blend wrappers and the material cache; re-checked against the USA ELF. GE time on hardware was not measured.",
+      "files": []
+    },
+    {
+      "id": "S-SCRIPTS",
+      "title": "Native mission logic",
+      "scope": "Static analysis of the EU and USA mission script factory and their state machines. Not the full scripting language.",
+      "files": []
+    },
+    {
+      "id": "S-STF",
+      "title": "STF layout",
+      "scope": "STF structure from the corpus and the codec; the +0x10C field as a use flag according to a refined analysis.",
+      "files": [
+        {
+          "path": "pflib/stf.py",
+          "sha256": "a921bca927c75b64e18e32924150557be9416e0163d618b69b0b93c264a830ba",
+          "bytes": 15864,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-SUITE",
+      "title": "PF Mod Suite",
+      "scope": "Code and documentation of the pf-mod-suite tool: the pftool CLI, the web editor, the pflib modules. A full game run of all editors is not claimed.",
+      "files": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "93b95747ba99b14333d2019dd5532b15ecfb0a4627b91d0f31892872266e4c2f",
+          "bytes": 1044,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "README.md",
+          "sha256": "5708fd2764301b3c7a1e2a3b79fc188b0e8e57ee9f4ec66fb8af451821d5db93",
+          "bytes": 4612,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pftool/cli.py",
+          "sha256": "df350fc775474c3a50cc62a42cdceddc36d357a740df038e4a87f972c8256a64",
+          "bytes": 8186,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "web/server.py",
+          "sha256": "aabe11f42f043da90a6a209a611f864e225c5cc67c20b3bb679b8d4d3d9b62fe",
+          "bytes": 75640,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-SUITEP1",
+      "title": "File copies and PFMOD 1 export",
+      "scope": "Search for all copies of a path in ALL.PAK and mission STF files, INP comparison by tree, edit synchronization and export of a PFMOD 1 package. The exported package is tested in PPSSPP.",
+      "files": [
+        {
+          "path": "pflib/copies.py",
+          "sha256": "649d13e266bcad29ff348600cf8e56a31e04e9068e62ac749c27cf611688dbfb",
+          "bytes": 13685,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/pfmod.py",
+          "sha256": "1b2ddc52520a894e714b3d87f24eb848428915c114e901f09ea2ec6f0db2152a",
+          "bytes": 8419,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "web/pfmod_api.py",
+          "sha256": "f85a9e6f48edea1b2d38a204b910b5fe14419f4c0039fc9b19b3329523c2eccd",
+          "bytes": 6044,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-SUITEPATCH2",
+      "title": "Runtime kit and automatic install location search",
+      "scope": "Search order for kit.json, check of kit files by size and SHA256, the condition for Install mods being active, search for install locations by reading only.",
+      "files": [
+        {
+          "path": "pflib/kit.py",
+          "sha256": "ed1e624158ae785c66e6680c82300afd8d2b9875c5f7a1b9970d8e80443c1091",
+          "bytes": 8834,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/stickfind.py",
+          "sha256": "b9cdd85d70711fd65252a62df595ed5a15d974e90e6527f142ee99bfb6cf823f",
+          "bytes": 5849,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-SUITEPATCH3",
+      "title": "Bundled mods in the Mod patch window",
+      "scope": "Checkboxes for bundled mods on plugin install, removal of unchecked packages only when they match the bundled files.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/loader_install.py",
+          "sha256": "19220a201973fbd3530d6f9c2e8863a6623b9b9f7194094ef383d82dadb6c5e1",
+          "bytes": 7221,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "web/server.py",
+          "sha256": "aabe11f42f043da90a6a209a611f864e225c5cc67c20b3bb679b8d4d3d9b62fe",
+          "bytes": 75640,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "web/static/index.html",
+          "sha256": "36e4ee7533fcab265e006114e804e9186c84f65cb5b8b6db6f29bca34c5a8edd",
+          "bytes": 28186,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-SUITEPATCH4",
+      "title": "Install location order",
+      "scope": "Order of locations in the list: own PPSSPP, PSP cards, running emulators; running ones are not selected automatically.",
+      "files": [
+        {
+          "path": "pflib/stickfind.py",
+          "sha256": "b9cdd85d70711fd65252a62df595ed5a15d974e90e6527f142ee99bfb6cf823f",
+          "bytes": 5849,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-SUITETWEAKS",
+      "title": "Tweaks and bundled mods",
+      "scope": "Writing fps.ini, settings.ini, features/<id>.ini and bundled mod packages to the memory stick in the mod runtime formats; checked by tests on synthetic data.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "web/server.py",
+          "sha256": "aabe11f42f043da90a6a209a611f864e225c5cc67c20b3bb679b8d4d3d9b62fe",
+          "bytes": 75640,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-TAKEDOWN47",
+      "title": "Takedown",
+      "scope": "Static analysis: conditions 41840, scene start 42FF4..432E8, states TAKEDOWN and TAKENDOWN, callback and transition table, clip selection 1AE3C, sampling 1A02F4, clip events, cameras 0x217A60 and 0x217A6C, exit 3A3A8. PPSSPP: a changed Male1_OnFoot.anp loads; the takedown itself was not tested on screen or on PSP.",
+      "files": [
+        {
+          "path": "pflib/anim.py",
+          "sha256": "c442e03909e8a60e2d8db8ee177d45ac6f001e5a9a5ae181a7cd7e8043bfb75a",
+          "bytes": 3314,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/msp.py",
+          "sha256": "c30fb39eb85a2a89b8cc6eee9dc676454d90d29c0974f7d9f1fbe62a8a98bd11",
+          "bytes": 13052,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-TEXTURE",
+      "title": "PSPPTX and texture replacement",
+      "scope": "PSPPTX layout from the European version corpus, codec and encoding tests; check the specific pixel format separately.",
+      "files": [
+        {
+          "path": "pflib/texture.py",
+          "sha256": "d73a3f6204f84a3ba808fe2ec0918d1c42ac0a0cc28cb55bf46676b7373b330a",
+          "bytes": 22318,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-TGTRANGE",
+      "title": "Lock-on range",
+      "scope": "Static analysis: the weapon mode range mode+4 through 132D0C limits the lock on vehicles and characters and the bullet path; from a vehicle the zone is a sphere by 3D distance, on foot also a cone from the camera. PPSSPP (City02): the list boundary matched the pistol range of 50.",
+      "files": []
+    },
+    {
+      "id": "S-TGTRANGE-MOD",
+      "title": "Player lock-on range multiplier",
+      "scope": "Four code words (EBCB8, EBF34, E450C, E4510) and two stubs multiply the lock-on range and bullet path only for the player, 25..400 %. Mod code tests and PPSSPP: at 100 % as without the mod, at 300 % lock up to 150 m.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-UI-RE",
+      "title": "Game UI, Justice and particles: static analysis",
+      "scope": "Static analysis of the USA executable: a frontend of 22 pages and the pause menu, a HUD from a container of 32 elements, 2D drawing and text, the game style, the Justice meter, particle limits. The emulator and PSP were not used.",
+      "files": [
+        {
+          "path": "pflib/textdat.py",
+          "sha256": "10302f23e74a0502fba915d677b3f81051673c752269874402eeb254e5fc4aec",
+          "bytes": 1771,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-VEHJUMP",
+      "title": "Vehicle jump",
+      "scope": "Static analysis and PPSSPP (City02, Freeway04): target list by 8 sectors and thresholds 27B78, range from the game mode, seat and landing point flags, states 10/11/12, trajectory 3C2B0, invulnerability in flight, AI boarding. Not tested on PSP.",
+      "files": []
+    },
+    {
+      "id": "S-VEHREGDATA",
+      "title": "Vehicle registry from game files",
+      "scope": "The .psppve header, table names from the Resource.INP of levels, comparison with the game table on five images; a reachability check mode without the path list of the executable.",
+      "files": [
+        {
+          "path": "pflib/vehicle_registry_data.py",
+          "sha256": "3a40abba7de3beffb822629e596a2adf1e46f7140cbdcd43e5da23011701907c",
+          "bytes": 10424,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/vehicles.py",
+          "sha256": "7f06f00e8f106b1f4be5dd1d460a3f860bae7127b6a8cc5b6ccd1b0d6bc1ee8d",
+          "bytes": 8409,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/reachability.py",
+          "sha256": "f303ce8d4145a2e8d028b0657c590e83d680a6caa8f191747ac51280ad75a726",
+          "bytes": 9951,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-VEHVIEW",
+      "title": "3D display of vehicles",
+      "scope": "Mesh group scale, morph vertex stride, a display list shared by several nodes, float positions and left-handed space; static analysis of the USA drawing code and a check on all 56 models.",
+      "files": [
+        {
+          "path": "pflib/model.py",
+          "sha256": "ee454bae2d27fa5e0dc8fcd895883ce17a7dc107d18d811fe47adfde5f635884",
+          "bytes": 33435,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/vehicles.py",
+          "sha256": "7f06f00e8f106b1f4be5dd1d460a3f860bae7127b6a8cc5b6ccd1b0d6bc1ee8d",
+          "bytes": 8409,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-VEHVIEW2",
+      "title": "Vehicles in the web editor",
+      "scope": "Walk over all records of the vehicle table, damage from the part table and the game code, color of materials without a texture, import of .psppve into Blender by nodes. There are no emulator frames.",
+      "files": [
+        {
+          "path": "pflib/model.py",
+          "sha256": "ee454bae2d27fa5e0dc8fcd895883ce17a7dc107d18d811fe47adfde5f635884",
+          "bytes": 33435,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/vehicles.py",
+          "sha256": "7f06f00e8f106b1f4be5dd1d460a3f860bae7127b6a8cc5b6ccd1b0d6bc1ee8d",
+          "bytes": 8409,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "web/server.py",
+          "sha256": "aabe11f42f043da90a6a209a611f864e225c5cc67c20b3bb679b8d4d3d9b62fe",
+          "bytes": 75640,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-VXFREEAIM",
+      "title": "vehicle-exit: shooting on foot without a target",
+      "scope": "The fire word group (0x42BB8, 0xEBBE0) allows fire without a target only for the player who exited; the vehicle-exit rejection line with reason codes. Tested in PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-VXJUSTICE",
+      "title": "vehicle-exit: Triangle with a full Justice meter",
+      "scope": "In a vehicle Triangle goes to the native Justice healing if the meter is full (check 0x46288); otherwise it exits the vehicle. Tested in PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-WORLDRE",
+      "title": "Limits of the road network and placement analysis",
+      "scope": "Narrow analysis of selected files: the MSP reader does not give tag71 nodes and edges, the overall tag71 counters are wrong, placement slots are not live entities, the static road graph is not an active AI route.",
+      "files": [
+        {
+          "path": "pflib/msp.py",
+          "sha256": "c30fb39eb85a2a89b8cc6eee9dc676454d90d29c0974f7d9f1fbe62a8a98bd11",
+          "bytes": 13052,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 [project]
 name = "pf-mod-suite"
-version = "0.1.0"
+version = "0.1.1"
 description = "PSP game modding suite: file editors, mod packages and the mod runtime plugin installer"
 requires-python = ">=3.10"
 dependencies = ["pycdlib>=1.14", "Pillow>=10", "fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9", "mcp>=1.2,<2", "websocket-client"]

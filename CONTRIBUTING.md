@@ -15,7 +15,7 @@ Thank you for helping. Please read this before you open an issue or a pull reque
 
 ## Bug reports
 
-Attach the mod log only (see [wiki/quick-start.md](wiki/quick-start.md)). Do not attach saves, game
+Attach the mod log only (see [wiki/en/quick-start.md](wiki/en/quick-start.md)). Do not attach saves, game
 images or game files.
 
 ## Code
@@ -27,7 +27,9 @@ images or game files.
 
 ## Documentation
 
-The wiki is Markdown in `wiki/`. Run `python docs/wiki/audit.py --tree wiki --metadata-only`
+The wiki is Markdown in `wiki/en/` and `wiki/ru/`, the same pages in both languages: a change to one
+version needs the same change to the other. Run `python docs/wiki/audit.py --tree wiki/en --metadata-only`
+and `python docs/wiki/audit.py --tree wiki/ru --metadata-only`
 before a pull request; it checks links, anchors and the page format.
 
 ## Licence of contributions

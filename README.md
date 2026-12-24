@@ -49,8 +49,10 @@ Tested in PPSSPP. Release runtime build 80 tested on a PSP 3000 (6.61, ARK) with
 global line `always, highmem:forcemax, on`, and with `infernocache` and `mscache` off for this game. The
 per-game highmem line follows the same form but was not tested.
 
-Step by step, with the log location: [wiki/quick-start.md](wiki/quick-start.md) (in Russian).
-All documentation, including how mods are made: [wiki/README.md](wiki/README.md).
+Step by step, with the log location: [wiki/en/quick-start.md](wiki/en/quick-start.md)
+(по-русски: [wiki/ru/quick-start.md](wiki/ru/quick-start.md)).
+All documentation, including how mods are made: [wiki/en/README.md](wiki/en/README.md)
+(по-русски: [wiki/ru/README.md](wiki/ru/README.md)).
 Instructions for AI coding agents: [AGENTS.md](AGENTS.md).
 
 ## What is in this repository
@@ -59,7 +61,8 @@ Instructions for AI coding agents: [AGENTS.md](AGENTS.md).
 - `pfmcp/`: an MCP server that exposes the tool to AI agents.
 - `pftrainer/`: a live value editor for PPSSPP over its debugger WebSocket.
 - `tools/blender/`: a Blender add-on for the game's model format.
-- `wiki/`: technical documentation on the game's formats, the engine, the mod system and making mods.
+- `wiki/en/` and `wiki/ru/`: technical documentation on the game's formats, the engine, the mod system
+  and making mods, in English and in Russian (the same pages in both).
 - `tests/`: tests on synthetic data. Tests on your own game data run when you set `PF_GAME_DIR`
   (and `PFEJ_DATA` for the second game); without them they are skipped.
 

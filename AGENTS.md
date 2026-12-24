@@ -1,7 +1,8 @@
 # Instructions for AI agents
 
 This file is for AI coding agents (and people) working in this repository. Read it before you change
-anything. The documentation is in Russian; file names, APIs and commands are in English.
+anything. The wiki exists in English (`wiki/en/`) and Russian (`wiki/ru/`) with the same pages; file
+names, APIs and commands are the same in both.
 
 ## What this repository is
 
@@ -14,28 +15,29 @@ anything. The documentation is in Russian; file names, APIs and commands are in 
   this repository: it is released as a kit archive on the Releases page. The tool installs it from that
   kit (`pflib/kit.py`, `pflib/loader_install.py`, `pflib/memstick.py`). The game image is never changed.
 - **Mods** are folders in `PSP/MODS/UCUS98640/<id>/` with a `mod.ini`. The bundled ones live in
-  `pflib/data/mods/`. How packages, features, settings and the mod log work: `wiki/mod-system.md`.
-- **The wiki** (`wiki/`): formats, engine, mod system. Start at `wiki/README.md`.
+  `pflib/data/mods/`. How packages, features, settings and the mod log work: `wiki/en/mod-system.md`.
+- **The wiki** (`wiki/en/`, Russian `wiki/ru/`): formats, engine, mod system. Start at `wiki/en/README.md`.
 
 ## How to make and check a mod
 
-1. Read `wiki/mod-system.md` (package kinds, `mod.ini`, features, settings files, log) and
-   `wiki/data-mod.md` or `wiki/texture-mod.md` for data mods.
+1. Read `wiki/en/mod-system.md` (package kinds, `mod.ini`, features, settings files, log) and
+   `wiki/en/data-mod.md` or `wiki/en/texture-mod.md` for data mods.
 2. Data mods: open your own game image in the tool (`pftool open --lazy <image> <project>` or the web
-   UI), edit, export a package from the Mod package window. Formats: `wiki/formats.md`, `wiki/pak.md`,
-   `wiki/stf.md`, `wiki/inp.md`, `wiki/pspptx.md`.
+   UI), edit, export a package from the Mod package window. Formats: `wiki/en/formats.md`, `wiki/en/pak.md`,
+   `wiki/en/stf.md`, `wiki/en/inp.md`, `wiki/en/pspptx.md`.
 3. Install with the Mod patch window (plugin plus ticked mods) or copy the package folder by hand.
-   Check the mod log `PSP/SGPROBE/UCUS98640/modlog/current.txt` (`wiki/quick-start.md`,
-   `wiki/troubleshooting.md`).
+   Check the mod log `PSP/SGPROBE/UCUS98640/modlog/current.txt` (`wiki/en/quick-start.md`,
+   `wiki/en/troubleshooting.md`).
 4. Tests: `pip install ".[dev]"`, then `pytest`. Tests use synthetic data; tests that need the
    user's own game data skip unless `PF_GAME_DIR` (and `PFEJ_DATA` for the second game) is set.
-5. Wiki changes: `python docs/wiki/audit.py --tree wiki --metadata-only` must pass (links, anchors,
-   page format, source catalog). Rules for text: `wiki/CONTRIBUTING.md`.
+5. Wiki changes: change the page in both languages, then
+   `python docs/wiki/audit.py --tree wiki/en --metadata-only` and `python docs/wiki/audit.py --tree wiki/ru --metadata-only`
+   must pass (links, anchors, page format, source catalog). Rules for text: `wiki/en/CONTRIBUTING.md`.
 
-Useful pages: [engine map](wiki/engine-map.md), [resource loading](wiki/resource-loading.md),
-[missions](wiki/missions.md), [UI and HUD](wiki/ui.md), [particles](wiki/particles.md),
-[vehicle jump](wiki/vehicle-jump.md), [targeting](wiki/targeting.md), [takedown](wiki/takedown.md),
-[tools](wiki/tools.md), [glossary](wiki/glossary.md).
+Useful pages: [engine map](wiki/en/engine-map.md), [resource loading](wiki/en/resource-loading.md),
+[missions](wiki/en/missions.md), [UI and HUD](wiki/en/ui.md), [particles](wiki/en/particles.md),
+[vehicle jump](wiki/en/vehicle-jump.md), [targeting](wiki/en/targeting.md), [takedown](wiki/en/takedown.md),
+[tools](wiki/en/tools.md), [glossary](wiki/en/glossary.md).
 
 ## Rules
 

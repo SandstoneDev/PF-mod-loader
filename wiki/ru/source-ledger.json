@@ -1,0 +1,844 @@
+{
+  "schema": 1,
+  "snapshot_date": "2026-12-15",
+  "language": "ru",
+  "sources": [
+    {
+      "id": "S-ADAPTER",
+      "title": "Переносимый каркас рантайма",
+      "scope": "Граница между ядром модов и адаптером конкретной версии игры; первый адаптер USA.",
+      "files": []
+    },
+    {
+      "id": "S-ALLY",
+      "title": "Союзный ИИ (фракция 1)",
+      "scope": "Статический разбор езды, охраны, ожидания, стрельбы, IsFriendly и Justice для союзников USA, перепись союзников в данных миссий, тесты охраны и следования в PPSSPP. На PSP не проверялось.",
+      "files": []
+    },
+    {
+      "id": "S-AUTOSTART",
+      "title": "Быстрый старт autostart.ini",
+      "scope": "Файл PFAUTO 1: строгий разбор, выбор модов на один запуск, boot=fast|native, пропуск роликов и Press START, переходы фронтенда на потоке игры. Проверено на компьютере и в PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-BLENDERVEH",
+      "title": "Blender-аддон: экспорт машин",
+      "scope": "Импорт .psppve по узлам и экспорт всей машины обратно в .psppve; круговой проход в Blender 4.5 на трёх машинах. В игре не проверялось.",
+      "files": [
+        {
+          "path": "tools/blender/io_scene_pspp3d/__init__.py",
+          "sha256": "cc7dad08f018a22e4cfb1402c0a7ce231005e438801724e121ad3982f44073b3",
+          "bytes": 24705,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/encode.py",
+          "sha256": "f4087a05f1ca7b0b3f298ff63dadc10bc40bb18f147e7fa26ae543c13f8f8ddb",
+          "bytes": 12936,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "tools/blender/sync_vendor.py",
+          "sha256": "38dba24745c1aa5f77ed822d04c556e5cfd7bbf5535281d95e6b693df7271a1f",
+          "bytes": 800,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-BUILD70",
+      "title": "Пределы ядра настроек модов",
+      "scope": "До 12 полей настроек на функцию мода, лимит подписей полей равен ему, шаг ползунка INT как подсказка MOD SETTINGS.",
+      "files": []
+    },
+    {
+      "id": "S-BUILD77",
+      "title": "Отказ файла настроек мода в журнале",
+      "scope": "Файл features/<id>.ini принимается только целиком; отказ пишется в журнал строкой с причиной (format, header, line, feature id, schema, key, value, duplicate key, missing fields). Проверено в PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-ENGINE",
+      "title": "Карта движка EU",
+      "scope": "Карта подсистем EU UCES00019 v1.00 по статическому разбору. Обзор подсистем, а не полное доказательство поведения.",
+      "files": []
+    },
+    {
+      "id": "S-ENGINV",
+      "title": "Инвентарь знаний и статическая карта ELF USA",
+      "scope": "Сводка известного о форматах и движке и статическая карта ELF USA (имена прототипа 0.04): MSP-теги и размеры записей, потребители INP миссии, порядок кадра. Где расходится с S-MISSAPI, приоритет у S-MISSAPI.",
+      "files": []
+    },
+    {
+      "id": "S-ENGRES",
+      "title": "Разбор движка: загрузка ресурсов",
+      "scope": "Статический разбор USA ELF и проверка в PPSSPP: общий загрузчик 0x43D5C, подмена Weapons.inp через PFMOD 1 доходит до INP миссии из STF.",
+      "files": []
+    },
+    {
+      "id": "S-EUUSA",
+      "title": "Перенос адресов EU в USA",
+      "scope": "Сопоставление функций EU UCES00019 и USA UCUS98640 по хешу кода, строкам, графу вызовов, vtable и порядку; 5854 сопоставленные функции. Карта кандидатов с уверенностью, а не доказательство поведения.",
+      "files": []
+    },
+    {
+      "id": "S-FASTBARS",
+      "title": "Полосы меню при быстром старте",
+      "scope": "Переход к главному меню от устоявшегося титула записью запроса страницы 0x21D0F8 сохраняет полупрозрачные полосы меню. Проверено в PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-FOLDER",
+      "title": "Загрузка файла из папки модов",
+      "scope": "Проверка в PPSSPP на USA: подмена ресурса из внешней папки, откат на файл игры и время жизни буфера после загрузки. Без проверки на PSP.",
+      "files": []
+    },
+    {
+      "id": "S-FORMATS",
+      "title": "Архив форматов",
+      "scope": "Исследования форматов файлов игры (в основном европейская версия) и перечень модулей; отметки готовности требуют сверки с кодом.",
+      "files": []
+    },
+    {
+      "id": "S-FREESHOOT47",
+      "title": "Захват цели и стрельба по любой машине",
+      "scope": "Статический разбор захвата цели (ввод, список целей, проверки машин 2342C и EB73C, фракции) и четыре слова кода, которые снимают запреты сценария и фракции. Тесты кода мода и PPSSPP (City02, Freeway01); на PSP не проверялось.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/data/mods/game-limits/mod.ini",
+          "sha256": "d95a8a3b97a4ac4d328eda9fc62f7a67e950e038142756bd7db8e6db70ac605d",
+          "bytes": 387,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-GLPSP65",
+      "title": "game-limits: пауза, дальность прыжка, проверки урона",
+      "scope": "Статический разбор для мода game-limits: признак паузы по состоянию игры, нулевая дальность прыжка режимов Default, Race и TimeTrial, пороги 27B78, сторона машины F8504, пороги спавна, проверки урона E8C24 и E9054 по родной дальности оружия. Тесты кода мода; эмулятор частично.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/data/mods/game-limits/mod.ini",
+          "sha256": "d95a8a3b97a4ac4d328eda9fc62f7a67e950e038142756bd7db8e6db70ac605d",
+          "bytes": 387,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-GUARDBAND",
+      "title": "Guard band GE и дыры в геометрии",
+      "scope": "Правило клиппера GE PSP: треугольник выбрасывается, если вершина вне окна 0..4096 пикселей, режется только ближняя плоскость; отсюда требование тесселляции крупной геометрии.",
+      "files": []
+    },
+    {
+      "id": "S-HANDLING",
+      "title": "Управляемость машин через .psppve",
+      "scope": "Раскладка и формулы параметров управляемости в .psppve (двигатель, передачи, сцепление, подвеска, масса) для машин класса 4Wheel USA, проверенные чтением значений в PPSSPP. Реестр Vmax совпадает с числом для ИИ, а не с пределом игрока.",
+      "files": [
+        {
+          "path": "pflib/handling.py",
+          "sha256": "a9555610d906e451cc9adc3d2fbdf3dd558e30ca3e4ddaab5c1153f9ceadb45b",
+          "bytes": 14340,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-IDENTITY",
+      "title": "USA и перенос символов",
+      "scope": "Статический разбор USA UCUS98640 1.00 (ELF SHA256 указан на странице совместимости) и перенос имён из прототипа на файловый загрузчик. Адреса от базы 0.",
+      "files": []
+    },
+    {
+      "id": "S-INP",
+      "title": "Кодек INP и повторяющиеся ключи",
+      "scope": "Разбор и запись INP, Node.pairs с порядком и дубликатами, синтетические тесты.",
+      "files": [
+        {
+          "path": "pflib/script.py",
+          "sha256": "04dfe740089c6472445837a3d9eed6cd21949748f141d5eb29b16f00a579c22a",
+          "bytes": 6182,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-JUMPANY",
+      "title": "Прыжок на любой транспорт",
+      "scope": "Классы машин и точки посадки, пять классов боссов без точек посадки, запрет вертолёта в 27B78, вето сценария на места, подмена класса лимузина, выход из вертолёта и причина падения Snow06 при расширенной зоне прыжка. Статический разбор, тесты кода модов и PPSSPP; на PSP не проверялось.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/data/mods/vehicle-exit/mod.ini",
+          "sha256": "afa0392295efae97ee970957e29da9b86143f75b0592d6a33fe11bcba2b30ca9",
+          "bytes": 439,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-JUSTICEDRAW",
+      "title": "Отрисовка шкалы Justice",
+      "scope": "Статический разбор отрисовки шкалы 0xC7884, звуков 0xC75E4, фаз очереди 0x464E8 и таблицы типов событий 0x4699C; размеры, uv, цвета и фазы сверены по ELF USA. Имена событий на номерах таблицы не установлены.",
+      "files": []
+    },
+    {
+      "id": "S-LAZYOPEN",
+      "title": "Открытие образа без полного извлечения",
+      "scope": "Чтение только индекса образа, извлечение файлов по мере нужды, Export data с отменой и продолжением. Хэши файлов совпали с полным извлечением.",
+      "files": [
+        {
+          "path": "pflib/project.py",
+          "sha256": "f7bfca901e49c181b9e283c4b9546af76ef84f35ca9034c57fe342e6f4e3cea4",
+          "bytes": 32601,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/imgindex.py",
+          "sha256": "940b34e2661c19fabb67da1731eecc99801dda40057b6591f4dd718bf994e6df",
+          "bytes": 11292,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pftool/cli.py",
+          "sha256": "df350fc775474c3a50cc62a42cdceddc36d357a740df038e4a87f972c8256a64",
+          "bytes": 8186,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-LOADING",
+      "title": "Приоритеты загрузки",
+      "scope": "Статический разбор порядка загрузки ресурсов EU и USA: сначала активный STF, затем PAK. Один hook не охватывает все ресурсы.",
+      "files": []
+    },
+    {
+      "id": "S-LOGCFG49",
+      "title": "Журнал модов и файл logging.ini",
+      "scope": "Выключатель записи журнала PSP/MODS/UCUS98640/logging.ini (SGP_LOG 1, logging=0|1), правка руками, резервная копия .bak, журнал modlog/current.txt и прошлые запуски prev1..prev4. Проверено на компьютере и в PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-MISSAPI",
+      "title": "API сценариев миссий USA",
+      "scope": "Статический разбор USA ELF: классы режима и скриптов, фабрика, 41 слот vtable, библиотека из 248 функций, глобальные данные, Trigger_Handler и перепись tag84 во всех 31 Mission.stf USA.",
+      "files": []
+    },
+    {
+      "id": "S-MISSAPI2",
+      "title": "API сценариев миссий USA, продолжение",
+      "scope": "Прототипы слотов vtable скрипта, сплайн миссии тега 75 и прогресс триггеров, повышение записей пулов, враждебность по данным, подмена слота vtable. Статический разбор и проверки в PPSSPP только брейкпойнтами и чтением памяти (City02, Freeway01). На PSP не проверялось.",
+      "files": []
+    },
+    {
+      "id": "S-MISSDATA",
+      "title": "Состав данных миссии USA",
+      "scope": "Перепись данных USA (ALL.PAK и STF): где лежит каждый INP и сколько у него копий, схемы Missions.inp, GameData.inp, Race.inp, TimeTrial.inp, Resource.inp, Cutscene.inp, состав Mission/Race/TimeTrial STF по 31 уровню. Деревья EU отличаются.",
+      "files": []
+    },
+    {
+      "id": "S-MISSIONS",
+      "title": "Миссии и MSP",
+      "scope": "Устройство MSP и миссий по корпусу EU (City01); расхождение имени поля +0x00 tag84 в читателе инструмента подтверждено разбором.",
+      "files": [
+        {
+          "path": "pflib/msp.py",
+          "sha256": "c30fb39eb85a2a89b8cc6eee9dc676454d90d29c0974f7d9f1fbe62a8a98bd11",
+          "bytes": 13052,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/mission.py",
+          "sha256": "953aead22b6d20585478a6522e1c9f5b6415790e06dfc56321d70a1dd9d82202",
+          "bytes": 3418,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-MODDEPS",
+      "title": "Зависимости requires=",
+      "scope": "Список зависимостей пакета kind=map: до 4 id, каждая зависимость должна быть установленным пакетом kind=builtin со статусом ready; причины Missing dependency, Dependency not ready, Wrong dependency type.",
+      "files": []
+    },
+    {
+      "id": "S-MODLANG",
+      "title": "Тексты модов на русском",
+      "scope": "Файл пакета lang/ru.ini (PFLANG 1): описание и подписи полей, ключи ui.* только у языкового пакета, перекодировка UTF-8 в кодовую страницу шрифтов. Проверено на компьютере и в PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-MODSYS",
+      "title": "Устройство мод-системы",
+      "scope": "Описание по исходникам рантайма модов: слои кода, ключи mod.ini для PFMOD 1, kind=builtin и kind=map, реестр функций модов, файлы настроек features/<id>.ini, порядок старта службы модов, правила для нового кода.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/pfmod.py",
+          "sha256": "1b2ddc52520a894e714b3d87f24eb848428915c114e901f09ea2ec6f0db2152a",
+          "bytes": 8419,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-PAK",
+      "title": "Структура PAK и пересборка",
+      "scope": "Структура архива PAK по корпусу EU и кодек инструмента. Побайтно идентичный PAK после пересборки не обещается.",
+      "files": [
+        {
+          "path": "pflib/pak.py",
+          "sha256": "8283e18b61d76cb50d1da5b62fd51a95055cab330390721ea64fb694a7bc8a3e",
+          "bytes": 9309,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-PARTICLES",
+      "title": "Система частиц",
+      "scope": "Реестр частиц из 92 слотов, слот равен ID эффекта; свой эффект мода ставится в свободный слот. Статическое чтение USA ELF и проверка в PPSSPP.",
+      "files": [
+        {
+          "path": "pflib/particle.py",
+          "sha256": "6fc49b8d970d3caba83bc708ba91c975162b7b62af1b492f6c5aff4fd9270eb3",
+          "bytes": 6033,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-PFEJ",
+      "title": "Pursuit Force: Extreme Justice и профили игр",
+      "scope": "Статический разбор PFEJ (четыре образа), сопоставление функций с PF1 USA, раскладка STF и текст; профили игр и команды PFEJ в pf-mod-suite. Эмулятор и PSP не использовались.",
+      "files": [
+        {
+          "path": "pflib/profile.py",
+          "sha256": "76cd59e7aeab0ea1b312847fa5ee409075bee593280c565e851fa9baa58bec9f",
+          "bytes": 16452,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pftool/pfej_cmds.py",
+          "sha256": "05f3a97bcf434b756da40f199e0974081869b959336ea4e80997d9c3f03d4de4",
+          "bytes": 13339,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "web/pfej_api.py",
+          "sha256": "cfc41a5dbb291c2d8c32fa5ea28a90ac8585314c461661ec11ada44b59a4bb84",
+          "bytes": 10877,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-PFPROV",
+      "title": "Провайдер данных PFMOD 1",
+      "scope": "Подмена файлов игры при загрузке: четыре вида файлов (цвет HUD, INP, машина, текстура) с проверкой по пути и содержимому, бюджет 16 ресурсов и 3 МиБ, конфликт по priority. Проверено на компьютере и в PPSSPP.",
+      "files": [
+        {
+          "path": "pflib/pfmod.py",
+          "sha256": "1b2ddc52520a894e714b3d87f24eb848428915c114e901f09ea2ec6f0db2152a",
+          "bytes": 8419,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-PLUGIN",
+      "title": "Загрузка рантайма плагином",
+      "scope": "Рантайм модов загружается плагином PPSSPP или на PSP, которая запускает homebrew, через ядерный модуль PFK.PRX; повторная загрузка отклоняется; установка окном Mod patch.",
+      "files": [
+        {
+          "path": "pflib/loader_install.py",
+          "sha256": "19220a201973fbd3530d6f9c2e8863a6623b9b9f7194094ef383d82dadb6c5e1",
+          "bytes": 7221,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-PROJECT",
+      "title": "Проект pf-mod-suite",
+      "scope": "Рабочая и исходная копии проекта (working, pristine), разбор STF и PAK, подключение контейнеров.",
+      "files": [
+        {
+          "path": "pflib/project.py",
+          "sha256": "f7bfca901e49c181b9e283c4b9546af76ef84f35ca9034c57fe342e6f4e3cea4",
+          "bytes": 32601,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/stf.py",
+          "sha256": "a921bca927c75b64e18e32924150557be9416e0163d618b69b0b93c264a830ba",
+          "bytes": 15864,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/pak.py",
+          "sha256": "8283e18b61d76cb50d1da5b62fd51a95055cab330390721ea64fb694a7bc8a3e",
+          "bytes": 9309,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-QUICKSTART",
+      "title": "Пакет quick-start",
+      "scope": "Функция quick-start, поле skip-intro: запрос страницы 2 с устоявшегося титула и родной обработчик START 0x15EEC8 на ней. Проверено в PPSSPP со строгой памятью.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-REACH",
+      "title": "Reachability",
+      "scope": "Правила статической оценки пути к ресурсу; это не доказательство чтения в игре.",
+      "files": [
+        {
+          "path": "pflib/reachability.py",
+          "sha256": "f303ce8d4145a2e8d028b0657c590e83d680a6caa8f191747ac51280ad75a726",
+          "bytes": 9951,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-RTGUARDS",
+      "title": "Стражи мест хэшами",
+      "scope": "Исходные слова и слова-соседи мест замены хранятся в рантайме хэшами FNV-1a 32 с солью-смещением и привязываются к памяти игры при установке; в PRX нет инструкций игры.",
+      "files": []
+    },
+    {
+      "id": "S-RU-LOCALE",
+      "title": "Языковой пакет feature=locale",
+      "scope": "Подмена таблиц строк и шрифтов игры из одного файла пакета: правка шрифтов на месте, две копии таблицы строк, отказ с родным файлом при любой ошибке. Проверено в PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-SAFE47",
+      "title": "Безопасный режим и причины в MODS",
+      "scope": "Запуск с выключенными модами по файлу safe.txt или L + R + SELECT, короткая причина отказа в описании пакета в MODS. Проверено на компьютере и в PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-SCREENFX",
+      "title": "Порядок кадра и рисование под UI",
+      "scope": "Статический разбор функции кадра 0xF5FBC, родного 2D-пути без текстуры, маски состояний GE, обёрток глубины и blend и кэша материала; повторно сверено по ELF USA. Время GE на железе не замерено.",
+      "files": []
+    },
+    {
+      "id": "S-SCRIPTS",
+      "title": "Native-логика миссий",
+      "scope": "Статический разбор EU и USA фабрики скриптов миссий и их машин состояний. Не полный язык сценариев.",
+      "files": []
+    },
+    {
+      "id": "S-STF",
+      "title": "Раскладка STF",
+      "scope": "Структура STF по корпусу и кодек; поле +0x10C как флаг использования по уточнённому разбору.",
+      "files": [
+        {
+          "path": "pflib/stf.py",
+          "sha256": "a921bca927c75b64e18e32924150557be9416e0163d618b69b0b93c264a830ba",
+          "bytes": 15864,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-SUITE",
+      "title": "PF Mod Suite",
+      "scope": "Код и документация инструмента pf-mod-suite: CLI pftool, веб-редактор, модули pflib. Общий игровой прогон всех редакторов не заявлен.",
+      "files": [
+        {
+          "path": "pyproject.toml",
+          "sha256": "93b95747ba99b14333d2019dd5532b15ecfb0a4627b91d0f31892872266e4c2f",
+          "bytes": 1044,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "README.md",
+          "sha256": "5708fd2764301b3c7a1e2a3b79fc188b0e8e57ee9f4ec66fb8af451821d5db93",
+          "bytes": 4612,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pftool/cli.py",
+          "sha256": "df350fc775474c3a50cc62a42cdceddc36d357a740df038e4a87f972c8256a64",
+          "bytes": 8186,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "web/server.py",
+          "sha256": "aabe11f42f043da90a6a209a611f864e225c5cc67c20b3bb679b8d4d3d9b62fe",
+          "bytes": 75640,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-SUITEP1",
+      "title": "Копии файлов и экспорт PFMOD 1",
+      "scope": "Поиск всех копий пути в ALL.PAK и STF миссий, сравнение INP по дереву, синхронизация правки и экспорт пакета PFMOD 1. Экспортированный пакет проверен в PPSSPP.",
+      "files": [
+        {
+          "path": "pflib/copies.py",
+          "sha256": "649d13e266bcad29ff348600cf8e56a31e04e9068e62ac749c27cf611688dbfb",
+          "bytes": 13685,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/pfmod.py",
+          "sha256": "1b2ddc52520a894e714b3d87f24eb848428915c114e901f09ea2ec6f0db2152a",
+          "bytes": 8419,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "web/pfmod_api.py",
+          "sha256": "f85a9e6f48edea1b2d38a204b910b5fe14419f4c0039fc9b19b3329523c2eccd",
+          "bytes": 6044,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-SUITEPATCH2",
+      "title": "Kit рантайма и автопоиск места установки",
+      "scope": "Порядок поиска kit.json, проверка файлов kit по размеру и SHA256, условие активности Install mods, поиск мест установки только чтением.",
+      "files": [
+        {
+          "path": "pflib/kit.py",
+          "sha256": "ed1e624158ae785c66e6680c82300afd8d2b9875c5f7a1b9970d8e80443c1091",
+          "bytes": 8834,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/stickfind.py",
+          "sha256": "b9cdd85d70711fd65252a62df595ed5a15d974e90e6527f142ee99bfb6cf823f",
+          "bytes": 5849,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-SUITEPATCH3",
+      "title": "Комплектные моды в окне Mod patch",
+      "scope": "Галочки комплектных модов при установке плагином, удаление снятых пакетов только по совпадению с комплектными файлами.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/loader_install.py",
+          "sha256": "19220a201973fbd3530d6f9c2e8863a6623b9b9f7194094ef383d82dadb6c5e1",
+          "bytes": 7221,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "web/server.py",
+          "sha256": "aabe11f42f043da90a6a209a611f864e225c5cc67c20b3bb679b8d4d3d9b62fe",
+          "bytes": 75640,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "web/static/index.html",
+          "sha256": "36e4ee7533fcab265e006114e804e9186c84f65cb5b8b6db6f29bca34c5a8edd",
+          "bytes": 28186,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-SUITEPATCH4",
+      "title": "Порядок мест установки",
+      "scope": "Порядок мест в списке: свой PPSSPP, карты PSP, запущенные эмуляторы; запущенные не выбираются сами.",
+      "files": [
+        {
+          "path": "pflib/stickfind.py",
+          "sha256": "b9cdd85d70711fd65252a62df595ed5a15d974e90e6527f142ee99bfb6cf823f",
+          "bytes": 5849,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-SUITETWEAKS",
+      "title": "Tweaks и комплектные моды",
+      "scope": "Запись fps.ini, settings.ini, features/<id>.ini и пакетов комплектных модов на memory stick в форматах рантайма модов; проверено тестами на синтетических данных.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "web/server.py",
+          "sha256": "aabe11f42f043da90a6a209a611f864e225c5cc67c20b3bb679b8d4d3d9b62fe",
+          "bytes": 75640,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-TAKEDOWN47",
+      "title": "Захват на ногах",
+      "scope": "Статический разбор: условия 41840, старт сцены 42FF4..432E8, состояния TAKEDOWN и TAKENDOWN, таблица callbacks и переходов, выбор клипа 1AE3C, сэмплинг 1A02F4, события клипа, камеры 0x217A60 и 0x217A6C, exit 3A3A8. PPSSPP: изменённый Male1_OnFoot.anp загружается; сам захват на экране и на PSP не проверялся.",
+      "files": [
+        {
+          "path": "pflib/anim.py",
+          "sha256": "c442e03909e8a60e2d8db8ee177d45ac6f001e5a9a5ae181a7cd7e8043bfb75a",
+          "bytes": 3314,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/msp.py",
+          "sha256": "c30fb39eb85a2a89b8cc6eee9dc676454d90d29c0974f7d9f1fbe62a8a98bd11",
+          "bytes": 13052,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-TEXTURE",
+      "title": "PSPPTX и замена текстур",
+      "scope": "Раскладка PSPPTX по корпусу европейской версии, кодек и тесты кодирования; конкретный формат пикселей проверять отдельно.",
+      "files": [
+        {
+          "path": "pflib/texture.py",
+          "sha256": "d73a3f6204f84a3ba808fe2ec0918d1c42ac0a0cc28cb55bf46676b7373b330a",
+          "bytes": 22318,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-TGTRANGE",
+      "title": "Дальность захвата цели",
+      "scope": "Статический разбор: дальность режима оружия mode+4 через 132D0C ограничивает захват машин и персонажей и путь пули; из машины зона шар по 3D-расстоянию, пешком ещё конус от камеры. PPSSPP (City02): граница списка совпала с дальностью пистолета 50.",
+      "files": []
+    },
+    {
+      "id": "S-TGTRANGE-MOD",
+      "title": "Множитель дальности захвата игрока",
+      "scope": "Четыре слова кода (EBCB8, EBF34, E450C, E4510) и две заглушки умножают дальность захвата и пути пули только игрока, 25..400 %. Тесты кода мода и PPSSPP: при 100 % как без мода, при 300 % захват до 150 м.",
+      "files": [
+        {
+          "path": "pflib/memstick.py",
+          "sha256": "f93e29a5b0dc185fa4289e7727a2545ac65a02a4dc733b60c5f2a7526c179f57",
+          "bytes": 17453,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-UI-RE",
+      "title": "UI игры, Justice и частицы: статический разбор",
+      "scope": "Статический разбор исполняемого файла USA: фронтенд из 22 страниц и меню паузы, HUD из контейнера на 32 элемента, 2D-рисование и текст, стиль игры, шкала Justice, лимиты частиц. Эмулятор и PSP не использовались.",
+      "files": [
+        {
+          "path": "pflib/textdat.py",
+          "sha256": "10302f23e74a0502fba915d677b3f81051673c752269874402eeb254e5fc4aec",
+          "bytes": 1771,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-VEHJUMP",
+      "title": "Прыжок между машинами",
+      "scope": "Статический разбор и PPSSPP (City02, Freeway04): список целей по 8 секторам и пороги 27B78, дальность от режима игры, флаги мест и точек посадки, состояния 10/11/12, траектория 3C2B0, неуязвимость в полёте, абордаж ИИ. На PSP не проверялось.",
+      "files": []
+    },
+    {
+      "id": "S-VEHREGDATA",
+      "title": "Реестр машин из файлов игры",
+      "scope": "Заголовок .psppve, табличные имена из Resource.INP уровней, сравнение с таблицей игры на пяти образах; режим проверки достижимости без списка путей исполняемого файла.",
+      "files": [
+        {
+          "path": "pflib/vehicle_registry_data.py",
+          "sha256": "3a40abba7de3beffb822629e596a2adf1e46f7140cbdcd43e5da23011701907c",
+          "bytes": 10424,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/vehicles.py",
+          "sha256": "7f06f00e8f106b1f4be5dd1d460a3f860bae7127b6a8cc5b6ccd1b0d6bc1ee8d",
+          "bytes": 8409,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/reachability.py",
+          "sha256": "f303ce8d4145a2e8d028b0657c590e83d680a6caa8f191747ac51280ad75a726",
+          "bytes": 9951,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-VEHVIEW",
+      "title": "3D-отображение машин",
+      "scope": "Масштаб групп мешей, шаг морф-вершин, общий дисплей-лист у нескольких узлов, float-позиции и левостороннее пространство; статический разбор кода отрисовки USA и проверка на всех 56 моделях.",
+      "files": [
+        {
+          "path": "pflib/model.py",
+          "sha256": "ee454bae2d27fa5e0dc8fcd895883ce17a7dc107d18d811fe47adfde5f635884",
+          "bytes": 33435,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/vehicles.py",
+          "sha256": "7f06f00e8f106b1f4be5dd1d460a3f860bae7127b6a8cc5b6ccd1b0d6bc1ee8d",
+          "bytes": 8409,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-VEHVIEW2",
+      "title": "Транспорт в веб-редакторе",
+      "scope": "Обход всех записей таблицы машин, урон по таблице частей и коду игры, цвет материалов без текстуры, импорт .psppve в Blender по узлам. Кадров эмулятора нет.",
+      "files": [
+        {
+          "path": "pflib/model.py",
+          "sha256": "ee454bae2d27fa5e0dc8fcd895883ce17a7dc107d18d811fe47adfde5f635884",
+          "bytes": 33435,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "pflib/vehicles.py",
+          "sha256": "7f06f00e8f106b1f4be5dd1d460a3f860bae7127b6a8cc5b6ccd1b0d6bc1ee8d",
+          "bytes": 8409,
+          "locator": "file",
+          "line": 1
+        },
+        {
+          "path": "web/server.py",
+          "sha256": "aabe11f42f043da90a6a209a611f864e225c5cc67c20b3bb679b8d4d3d9b62fe",
+          "bytes": 75640,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "S-VXFREEAIM",
+      "title": "vehicle-exit: стрельба пешком без цели",
+      "scope": "Группа слов fire (0x42BB8, 0xEBBE0) пропускает огонь без цели только для вышедшего игрока; строка отказа vehicle-exit с кодами причин. Проверено в PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-VXJUSTICE",
+      "title": "vehicle-exit: Triangle при полной шкале Justice",
+      "scope": "В машине Triangle отдаётся родному лечению Justice, если шкала полна (проверка 0x46288); иначе выход из машины. Проверено в PPSSPP.",
+      "files": []
+    },
+    {
+      "id": "S-WORLDRE",
+      "title": "Ограничения разбора дорожной сети и размещений",
+      "scope": "Узкий разбор выбранных файлов: читатель MSP не даёт узлы и рёбра tag71, общие счётчики tag71 неверны, слоты размещений не являются живыми сущностями, статический граф дорог не является активным маршрутом ИИ.",
+      "files": [
+        {
+          "path": "pflib/msp.py",
+          "sha256": "c30fb39eb85a2a89b8cc6eee9dc676454d90d29c0974f7d9f1fbe62a8a98bd11",
+          "bytes": 13052,
+          "locator": "file",
+          "line": 1
+        }
+      ]
+    }
+  ]
+}

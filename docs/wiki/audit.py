@@ -1,4 +1,5 @@
-"""Offline Markdown/public-tree audit. No network or changes outside wiki work area."""
+"""Offline Markdown audit of one language tree of the wiki (wiki/en or wiki/ru). No network or changes outside
+the wiki work area. Links to the same page of the other language (../ru/x.md, ../en/x.md) are allowed."""
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import argparse
@@ -26,7 +27,8 @@ def anchors(body):
         counts[s]=n+1
     return result
 
-def inspect(tree):
+def inspect(tree, root=None):
+    root=(root or tree).resolve()
     errors=[]
     warnings=[]
     files=sorted(p for p in tree.rglob('*') if p.is_file())
@@ -44,7 +46,7 @@ def inspect(tree):
             errors.append(f'{rel}: long dash in prose')
         if re.search(r'(?:[A-Z]:[\\/]|file://|/Users/|/home/|C:/Users/)', body):
             errors.append(f'{rel}: machine-specific path')
-        if not re.search(r'^# ',body,re.M) or 'Проверено:' not in body:
+        if not re.search(r'^# ',body,re.M) or not re.search(r'Проверено:|Checked:|Reviewed:',body):
             errors.append(f'{rel}: missing title or review date')
         if rel not in {'README.md','sources.md','templates.md','maintenance.md','CONTRIBUTING.md'}:
             if not re.search(r'sources\.md#s-[a-z0-9-]+',body):
@@ -62,7 +64,7 @@ def inspect(tree):
                 errors.append(f'{rel}: unsupported URL scheme {u.scheme}')
                 continue
             dest=(p.parent / unquote(u.path)).resolve() if u.path else p
-            if dest != tree.resolve() and tree.resolve() not in dest.parents:
+            if dest != root and root not in dest.parents:
                 errors.append(f'{rel}: escapes public tree: {target}')
                 continue
             if not dest.is_file():
@@ -104,11 +106,12 @@ def inspect(tree):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--tree',type=Path,default=ROOT/'wiki')
+    parser.add_argument('--tree',type=Path,default=ROOT/'wiki'/'en')
+    parser.add_argument('--root',type=Path,default=None,help='folder that holds both language trees (default: the parent of --tree)')
     parser.add_argument('--out',type=Path,default=ROOT/'work/wiki/link-content-audit.json')
     parser.add_argument('--metadata-only',action='store_true',help='Public clone: validate catalog, skip unavailable private source contents')
     args=parser.parse_args()
-    report=inspect(args.tree)
+    report=inspect(args.tree, args.root or args.tree.resolve().parent)
     # Drift is visible but not automatically accepted by regenerating metadata.
     drift=[]
     ledger=json.loads((args.tree/'source-ledger.json').read_text(encoding='utf-8'))
